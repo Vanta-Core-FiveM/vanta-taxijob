@@ -54,7 +54,7 @@ function Util.SetupVehicle(netId)
     while not NetworkDoesNetworkIdExist(netId) and GetGameTimer() < timeout do Wait(10) end
     local veh = NetToVeh(netId)
     if veh == 0 then return 0 end
-    for _, fuel in ipairs({ 'LegacyFuel', 'cdn-fuel', 'ps-fuel', 'qb-fuel' }) do
+    for _, fuel in ipairs({ 'vanta-fuel', 'LegacyFuel', 'cdn-fuel', 'ps-fuel', 'qb-fuel' }) do
         if GetResourceState(fuel) == 'started' then
             pcall(function() exports[fuel]:SetFuel(veh, 100.0) end)
             break
