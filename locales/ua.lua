@@ -38,7 +38,7 @@ local Translations = {
     }
 }
 
-if GetConvar('qb_locale', 'en') == 'ua' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'ua' then
     Lang = Lang or Locale:new({
         phrases = Translations,
         warnOnMissing = true
